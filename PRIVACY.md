@@ -1,49 +1,64 @@
 # VeloTab Privacy Policy
 
-**Last Updated:** December 26, 2026  
-**Extension Name:** VeloTab  
-**Developer:** Derasat (Khaled Fawzi)  
-**Version:** 1.1.0
+| Field | Details |
+| :--- | :--- |
+| **Extension Name** | VeloTab |
+| **Version** | 1.2.0 |
+| **Last Updated** | December 26, 2026 |
+| **Developer** | Derasat (Khaled Fawzi) |
+| **Data Collection** | None (100% Local & Offline) |
 
-VeloTab is built for speed, privacy, and 100% offline reliability. This Privacy Policy explains how VeloTab handles your data and why it requests only minimal browser permissions.
+> **Summary:** VeloTab runs completely offline inside your browser. It collects zero personal data, makes zero external network requests when you open a New Tab, uses no cloud servers, and never tracks your browsing activity.
 
 ## 1. 100% Local Storage
-All data you create or customize in VeloTab is stored strictly locally on your device using the browser's `chrome.storage.local` API (with local fallback). This includes:
-- Workspaces, bookmarks, multi-cell folders, and visual mind-map connections (including custom curve offsets and labels).
-- Notes, checklist tasks, custom search templates, and Pomodoro timer settings.
-- Themes, accent colors, locally uploaded wallpapers, live effect settings, widget preferences, and cached site icons.
 
-VeloTab does not operate any remote servers, cloud databases, or user accounts. Your data never leaves your browser unless you manually export a local JSON backup file.
+All data you create or customize in VeloTab is stored strictly on your device using the browser's `chrome.storage.local` API (with local fallback). This includes:
+
+- Workspaces, bookmarks, multi-cell Super Folders, and visual mind-map connections (including curve offsets and labels).
+- Notes, checklist tasks, custom search templates, and Pomodoro focus timer settings.
+- Themes, accent colors, locally uploaded wallpapers, live ambient effects, widget preferences (including offline Prayer Times and Hijri calendar offsets), and cached site icons.
+
+Changes made in one VeloTab tab synchronize across your other open VeloTab tabs locally through the browser's built-in `chrome.storage.onChanged` event. VeloTab does not operate remote servers, cloud databases, or user accounts. Your data never leaves your device unless you manually export a local JSON backup file.
 
 ## 2. Zero Data Collection, Tracking, or Analytics
+
 - VeloTab collects zero personal information, zero browsing history, zero usage analytics, zero telemetry, and zero crash reports.
 - VeloTab does not sell, rent, transfer, or share any user data with third parties.
-- Opening a New Tab page triggers zero external network requests.
+- Opening a New Tab page, using the Command Palette (`Ctrl+K`), or calculating Prayer Times and Hijri dates triggers zero external API or network requests.
 
 ## 3. Zero Redirects and Clean Links
-- Every bookmark opens directly via a standard direct link to your destination URL.
+
+- Every bookmark opens directly via a standard link to your chosen destination URL.
 - VeloTab never routes clicks through affiliate links, tracking domains, or redirect wrappers.
-- When importing external JSON backups, VeloTab processes files 100% locally inside your browser and strips common tracking and redirect parameters automatically.
+- When importing external JSON backups, files are processed 100% locally inside your browser, and common tracking or redirect parameters are stripped automatically.
 
-## 4. Permissions Explained
-VeloTab follows the principle of least privilege and requests only three browser permissions, with zero host permissions and zero optional host permissions:
-- **`favicon`:** Used to display cached website icons directly from the browser's local favicon database (`_favicon/`) without making external requests.
-- **`storage`:** Used exclusively to save your bookmarks, layouts, settings, widgets, and preferences locally on your device.
-- **`unlimitedStorage`:** Used to let you store high-resolution locally uploaded wallpapers and cached custom icons without hitting the default quota limit.
+## 4. Browser Permissions Explained
 
-VeloTab does not request `host_permissions`, `optional_host_permissions`, `tabs`, `history`, `bookmarks`, or any remote-code capability.
+VeloTab follows the principle of least privilege and requests only three local permissions, with zero host permissions and zero optional host permissions:
 
-## 5. Optional Support Link (Ko-fi)
-VeloTab is 100% free. Settings includes an optional external link to our Ko-fi page (https://ko-fi.com/derasat) for users who choose to support ongoing development. VeloTab does not load any third-party payment scripts, makes zero background requests to Ko-fi, and never collects or processes payment information inside the extension. Any voluntary contribution is handled directly by Ko-fi and its payment providers under their own privacy policies.
+| Permission | Purpose |
+| :--- | :--- |
+| `favicon` | Displays cached website icons from the browser's local `_favicon/` database without external network calls. |
+| `storage` | Saves your workspaces, bookmarks, layouts, widgets, and preferences locally on your device. |
+| `unlimitedStorage` | Allows storing high-resolution locally uploaded wallpapers and cached custom icons without hitting the default storage quota. |
 
-## 6. User Control and Data Deletion
-You have full control over your data at all times:
-- **Export:** Download a complete JSON copy of your data at any time from VeloTab Settings.
-- **Delete:** Clear individual items, reset settings, or uninstall the VeloTab extension to permanently remove all locally stored data from your device.
+VeloTab does **not** request `host_permissions`, `optional_host_permissions`, `tabs`, `history`, `bookmarks`, or any remote-code execution capability.
 
-## 7. Changes to This Policy
-If VeloTab introduces features that change how data is handled, this Privacy Policy will be updated with a new "Last Updated" date before those changes are released.
+## 5. Optional Voluntary Support (PayPal)
+
+VeloTab is 100% free. The Settings panel includes an optional external link to [PayPal.Me](https://paypal.me/KhaledFawzi34) for users who choose to support ongoing development. VeloTab does not load third-party payment scripts, makes zero background requests to PayPal, and never collects or processes payment details inside the extension. Any voluntary contribution is handled directly by PayPal under its own privacy policy.
+
+## 6. Your Control and Data Deletion
+
+You retain full ownership and control over your data at all times:
+
+- **Export:** Download a complete local JSON backup of your setup at any time from VeloTab Settings.
+- **Delete:** Remove individual items, reset settings, or uninstall VeloTab to permanently erase all locally stored data from your device.
+
+## 7. Policy Updates
+
+If future versions of VeloTab introduce changes that affect how data is handled, this Privacy Policy will be updated with a revised "Last Updated" date prior to release.
 
 ## 8. Contact and Support
-If you have any questions, bug reports, or privacy inquiries regarding VeloTab, please open an issue on the official support repository:
-https://github.com/Mr-khaledfawzi/VeloTab/issues
+
+For questions, bug reports, or privacy inquiries, please open an issue on the [VeloTab Support Repository](https://github.com/Mr-khaledfawzi/VeloTab/issues).
