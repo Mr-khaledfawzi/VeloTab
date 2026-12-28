@@ -3,22 +3,23 @@
 | Field | Details |
 | :--- | :--- |
 | **Extension Name** | VeloTab |
-| **Version** | 1.2.0 |
-| **Last Updated** | December 26, 2026 |
+| **Version** | 1.3.0 |
+| **Last Updated** | December 28, 2026 |
 | **Developer** | Derasat (Khaled Fawzi) |
-| **Data Collection** | None (100% Local & Offline) |
+| **Data Collection** | None (100% Local & Offline-First) |
 
-> **Summary:** VeloTab runs completely offline inside your browser. It collects zero personal data, makes zero external network requests when you open a New Tab, uses no cloud servers, and never tracks your browsing activity.
+> **Summary:** VeloTab runs completely offline inside your browser by default. It collects zero personal data, makes zero external network requests when you open a New Tab, uses no cloud user accounts, and never tracks your browsing activity.
 
 ## 1. 100% Local Storage
 
-All data you create or customize in VeloTab is stored strictly on your device using the browser's `chrome.storage.local` API (with local fallback). This includes:
+All data you create or customize in VeloTab is stored strictly on your device using the browser's `chrome.storage.local` API (and IndexedDB for the optional Quran & Adhkar pack). This includes:
 
 - Workspaces, bookmarks, multi-cell Super Folders, and visual mind-map connections (including curve offsets and labels).
 - Notes, checklist tasks, custom search templates, and Pomodoro focus timer settings.
 - Themes, accent colors, locally uploaded wallpapers, live ambient effects, widget preferences (including offline Prayer Times and Hijri calendar offsets), and cached site icons.
+- Optional Quran & Adhkar offline data (`velotab_quran_db` in IndexedDB), favorite ayahs, and preferred reciter selection if you enable that feature.
 
-Changes made in one VeloTab tab synchronize across your other open VeloTab tabs locally through the browser's built-in `chrome.storage.onChanged` event. VeloTab does not operate remote servers, cloud databases, or user accounts. Your data never leaves your device unless you manually export a local JSON backup file.
+Changes made in one VeloTab tab synchronize across your other open VeloTab tabs locally through the browser's built-in `chrome.storage.onChanged` event. VeloTab does not operate user accounts or cloud databases. Your data never leaves your device unless you manually export a local JSON backup file.
 
 ## 2. Zero Data Collection, Tracking, or Analytics
 
@@ -34,15 +35,23 @@ Changes made in one VeloTab tab synchronize across your other open VeloTab tabs 
 
 ## 4. Browser Permissions Explained
 
-VeloTab follows the principle of least privilege and requests only three local permissions, with zero host permissions and zero optional host permissions:
+VeloTab follows the principle of least privilege and requests only three required local permissions, with zero `host_permissions`:
 
 | Permission | Purpose |
 | :--- | :--- |
 | `favicon` | Displays cached website icons from the browser's local `_favicon/` database without external network calls. |
 | `storage` | Saves your workspaces, bookmarks, layouts, widgets, and preferences locally on your device. |
-| `unlimitedStorage` | Allows storing high-resolution locally uploaded wallpapers and cached custom icons without hitting the default storage quota. |
+| `unlimitedStorage` | Allows storing high-resolution locally uploaded wallpapers, cached custom icons, and the optional offline Quran & Adhkar pack without hitting the default storage quota. |
 
-VeloTab does **not** request `host_permissions`, `optional_host_permissions`, `tabs`, `history`, `bookmarks`, or any remote-code execution capability.
+### Optional Host Permission (On-Demand Only)
+
+- **`https://pub-51c97e5d8b174b99823d37ac2bc58cd5.r2.dev/*`:** Disabled by default and never requested at install time. Requested **only** if you explicitly turn on the optional **Quran & Adhkar Mode** switch in Settings, solely to download the static `quran_pack_v1.json` text file once, verify its SHA-256 checksum, and store it locally inside IndexedDB (`velotab_quran_db`) so subsequent New Tab opens remain 100% offline. No user data is sent, and you can delete the saved pack at any time from Settings.
+
+### Optional Audio Streaming (User-Initiated Only)
+
+- Inside Quran & Adhkar Mode, clicking the **Play** button streams the selected ayah MP3 directly from `everyayah.com` via a standard HTML `<audio>` element. Zero audio requests are made unless you press Play, and zero personal data or identifiers are sent by VeloTab.
+
+VeloTab does **not** request `host_permissions`, `tabs`, `history`, `bookmarks`, or any remote-code execution capability.
 
 ## 5. Optional Voluntary Support (PayPal)
 
@@ -53,7 +62,7 @@ VeloTab is 100% free. The Settings panel includes an optional external link to [
 You retain full ownership and control over your data at all times:
 
 - **Export:** Download a complete local JSON backup of your setup at any time from VeloTab Settings.
-- **Delete:** Remove individual items, reset settings, or uninstall VeloTab to permanently erase all locally stored data from your device.
+- **Delete:** Delete the optional Quran & Adhkar pack, remove individual items, reset settings, or uninstall VeloTab to permanently erase all locally stored data from your device.
 
 ## 7. Policy Updates
 
