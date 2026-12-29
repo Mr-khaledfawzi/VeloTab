@@ -3,8 +3,8 @@
 | Field | Details |
 | :--- | :--- |
 | **Extension Name** | VeloTab |
-| **Version** | 1.3.0 |
-| **Last Updated** | December 28, 2026 |
+| **Version** | 1.3.1 |
+| **Last Updated** | December 29, 2026 |
 | **Developer** | Derasat (Khaled Fawzi) |
 | **Data Collection** | None (100% Local & Offline-First) |
 
@@ -12,12 +12,12 @@
 
 ## 1. 100% Local Storage
 
-All data you create or customize in VeloTab is stored strictly on your device using the browser's `chrome.storage.local` API (and IndexedDB for the optional Quran & Adhkar pack). This includes:
+All data you create or customize in VeloTab is stored strictly on your device using the browser's `chrome.storage.local` API (plus `localStorage` solely to prevent cold-boot visual flicker, and IndexedDB for the optional Quran & Adhkar pack). This includes:
 
 - Workspaces, bookmarks, multi-cell Super Folders, and visual mind-map connections (including curve offsets and labels).
 - Notes, checklist tasks, custom search templates, and Pomodoro focus timer settings.
-- Themes, accent colors, locally uploaded wallpapers, live ambient effects, widget preferences (including offline Prayer Times and Hijri calendar offsets), and cached site icons.
-- Optional Quran & Adhkar offline data (`velotab_quran_db` in IndexedDB), favorite ayahs, and preferred reciter selection if you enable that feature.
+- Themes, accent colors, locally uploaded wallpapers, live ambient effects, widget preferences (including offline Prayer Times, Hijri calendar offsets, and Quran city skyline selection), and cached site icons.
+- Optional Quran & Adhkar offline data (`velotab_quran_db` in IndexedDB), favorite ayahs, continuous recitation toggle, and preferred reciter selection if you enable that feature.
 
 Changes made in one VeloTab tab synchronize across your other open VeloTab tabs locally through the browser's built-in `chrome.storage.onChanged` event. VeloTab does not operate user accounts or cloud databases. Your data never leaves your device unless you manually export a local JSON backup file.
 
@@ -25,7 +25,7 @@ Changes made in one VeloTab tab synchronize across your other open VeloTab tabs 
 
 - VeloTab collects zero personal information, zero browsing history, zero usage analytics, zero telemetry, and zero crash reports.
 - VeloTab does not sell, rent, transfer, or share any user data with third parties.
-- Opening a New Tab page, using the Command Palette (`Ctrl+K`), or calculating Prayer Times and Hijri dates triggers zero external API or network requests.
+- Opening a New Tab page, using the Command Palette (`Ctrl+K`), rendering the Quran living sky and lunar phase, or calculating Prayer Times and Hijri dates triggers zero external API or network requests.
 
 ## 3. Zero Redirects and Clean Links
 
@@ -49,7 +49,7 @@ VeloTab follows the principle of least privilege and requests only three require
 
 ### Optional Audio Streaming (User-Initiated Only)
 
-- Inside Quran & Adhkar Mode, clicking the **Play** button streams the selected ayah MP3 directly from `everyayah.com` via a standard HTML `<audio>` element. Zero audio requests are made unless you press Play, and zero personal data or identifiers are sent by VeloTab.
+- Inside Quran & Adhkar Mode, clicking the **Play** button streams the selected ayah MP3 directly from `everyayah.com` via a standard HTML `<audio>` element. When Continuous Recitation is enabled during active playback, the next ayah MP3 is pre-buffered to avoid gaps between ayahs. Zero audio requests are made unless you press Play, and zero personal data or identifiers are sent by VeloTab.
 
 VeloTab does **not** request `host_permissions`, `tabs`, `history`, `bookmarks`, or any remote-code execution capability.
 
